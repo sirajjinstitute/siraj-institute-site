@@ -118,3 +118,14 @@ test('the /teachers page is published, routed, in the sitemap, linked and truthf
   assert.doesNotMatch(teachers, /\sstyle="|\son[a-z]+="|javascript:/i);
   for (const m of teachers.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) if (m[2].trim()) assert.match(m[1], /application\/ld\+json/);
 });
+
+// Google cuts a meta description at about 160 characters; a very short one
+// is usually replaced by text Google picks itself.
+test('home and refund-policy meta descriptions fit the search snippet', () => {
+  for (const file of ['index.html', 'refund-policy.html']) {
+    const m = readFileSync(file, 'utf8').match(/<meta name="description" content="([^"]*)">/);
+    assert.ok(m, `${file} has a meta description`);
+    const len = decode(m[1]).length;
+    assert.ok(len >= 120 && len <= 160, `${file} description is ${len} characters`);
+  }
+});
