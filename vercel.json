@@ -125,7 +125,7 @@
       ]
     },
     {
-      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids)",
+      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|teachers)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -313,6 +313,10 @@
     {
       "source": "/islamic-studies-for-kids",
       "destination": "/islamic-studies-for-kids.html"
+    },
+    {
+      "source": "/teachers",
+      "destination": "/teachers.html"
     },
     {
       "source": "/apply",

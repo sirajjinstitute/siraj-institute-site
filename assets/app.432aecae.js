@@ -205,19 +205,27 @@ function initPage() {
   const fillRings = scope => scope.querySelectorAll('.ring').forEach(ring => ring.classList.add('on'));
 
   /* A figure counts up the first time it is seen. */
+  /* countup:begin */
+  /* The page ships the final figure in its HTML (crawlers and no-JS readers
+     see it as is). The count starts from the first animation frame's own
+     timestamp, never from an earlier clock reading: a frame stamped before
+     that reading made the progress negative and painted figures below zero. */
   const countUp = el => {
     const to = Number(el.dataset.count);
-    const fmt = n => n.toLocaleString('en-US');
-    if (reduceMotion || !to) { el.textContent = fmt(to); return; }
-    const start = performance.now();
+    if (!(to > 0)) return;
+    const fmt = n => Math.min(to, Math.max(0, n)).toLocaleString('en-US');
+    if (reduceMotion) { el.textContent = fmt(to); return; }
     const dur = 1400;
+    let start = null;
     const step = now => {
-      const t = Math.min(1, (now - start) / dur);
-      el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - t, 3))));
+      if (start === null) start = now;
+      const t = Math.min(1, Math.max(0, (now - start) / dur));
+      el.textContent = fmt(t < 1 ? Math.round(to * (1 - Math.pow(1 - t, 3))) : to);
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   };
+  /* countup:end */
   document.querySelectorAll('[data-count]').forEach(el => onEnter(el, countUp));
 
   /* The recitation waveform in the mosaic: drawn once, moves while visible. */
@@ -387,7 +395,8 @@ function initPage() {
   const checkedDuration = document.querySelector('.duration-choice .choice-input:checked');
   if (checkedStudents) currentStudents = Number(checkedStudents.value);
   if (checkedDuration) currentDuration = checkedDuration.value;
-  renderPricing();
+  /* Pages without the price table (the teachers page) skip it. */
+  if (priceGrid && pricingLive) renderPricing();
 
   /* ------------------------------------------------------------------ */
   /* The portal demo. Sample data only: nothing is stored or sent, no     */
