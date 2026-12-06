@@ -85,3 +85,14 @@ test('curriculum credit and book rights: the Tajweed author is named, and no cop
     assert.doesNotMatch(html, /\.pdf\b|\.docx\b/i);
   }
 });
+
+test('the Tajweed guide carries all 46 lessons of Book 2, each with its page, under the author\'s copyright', () => {
+  const html = pages['tajweed-rules'];
+  const ids = [...html.matchAll(/<article class="bk-lesson" id="(b2-\d{2})">/g)].map(m => m[1]);
+  assert.equal(ids.length, 46);
+  assert.equal(new Set(ids).size, 46);
+  assert.equal((html.match(/<p class="bk-src">Book 2, pages? \d+/g) ?? []).length, 46);
+  assert.match(html, /published here with the author’s permission\. © Shaykha Dina Essam\./);
+  assert.doesNotMatch(html, /\{[ogbmr]:/, 'no raw colour markup');
+  for (const m of html.matchAll(/<div class="bk-scroll"([^>]*)>/g)) assert.match(m[1], /tabindex="0" role="region" aria-label="[^"]+"/);
+});
