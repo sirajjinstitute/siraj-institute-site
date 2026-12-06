@@ -920,3 +920,5 @@ p{text-wrap:pretty}
 @media (max-width:560px){.lp-hero .eyebrow::after{display:none}}
 .lp-hero .eyebrow{color:var(--gold)}
 .lp-crumbs a{display:inline-block;padding:6px 0}
+.lp-q .ar,.lp-prose .ar{font-size:1.35em;line-height:1.6}
+.lp-prose p.ar{font-size:clamp(26px,3vw,34px);line-height:1.9;color:var(--navy);word-spacing:.2em}

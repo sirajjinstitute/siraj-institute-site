@@ -31,6 +31,8 @@ PUBLIC = [
     "noorani-qaida-online.html",
     "islamic-studies-for-kids.html",
     "teachers.html",
+    "tajweed-rules.html",
+    "noorani-qaida.html",
     "robots.txt",
     "llms.txt",
     "sitemap.xml",
