@@ -75,6 +75,11 @@ test('same safety rules as the other guides: no inline script or style, official
 test('curriculum credit and book rights: the Tajweed author is named, and no copyrighted primer is named or reproduced', () => {
   assert.match(pages['tajweed-rules'], /Shaykha Dina Essam/);
   assert.match(pages['noorani-qaida'], /Sheikh Noor Muhammad Haqqani/);
+  const based = { 'tajweed-rules': 'Shaykha Dina Essam', 'noorani-qaida': 'Sheikh Noor Muhammad Haqqani' };
+  for (const [slug, html] of Object.entries(pages)) {
+    assert.match(html, /<strong>Credit:<\/strong>/, `${slug} shows a visible credit`);
+    assert.equal(ldOf(html).find(d => d['@type'] === 'Article').isBasedOn.author.name, based[slug]);
+  }
   for (const html of Object.values(pages)) {
     assert.doesNotMatch(html, /darussalam|nur al-bayan|baghdadiyya/i);
     assert.doesNotMatch(html, /\.pdf\b|\.docx\b/i);
