@@ -148,6 +148,66 @@
   ],
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/refund-policy.html",
+      "destination": "/refund-policy",
+      "statusCode": 308
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "statusCode": 308
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "statusCode": 308
+    },
+    {
+      "source": "/online-quran-classes-for-kids-uk.html",
+      "destination": "/online-quran-classes-for-kids-uk",
+      "statusCode": 308
+    },
+    {
+      "source": "/online-quran-classes-for-kids-usa.html",
+      "destination": "/online-quran-classes-for-kids-usa",
+      "statusCode": 308
+    },
+    {
+      "source": "/quran-for-non-arabic-speakers.html",
+      "destination": "/quran-for-non-arabic-speakers",
+      "statusCode": 308
+    },
+    {
+      "source": "/free-quran-trial-class.html",
+      "destination": "/free-quran-trial-class",
+      "statusCode": 308
+    },
+    {
+      "source": "/tajweed-for-kids.html",
+      "destination": "/tajweed-for-kids",
+      "statusCode": 308
+    },
+    {
+      "source": "/noorani-qaida-online.html",
+      "destination": "/noorani-qaida-online",
+      "statusCode": 308
+    },
+    {
+      "source": "/islamic-studies-for-kids.html",
+      "destination": "/islamic-studies-for-kids",
+      "statusCode": 308
+    },
+    {
+      "source": "/teachers.html",
+      "destination": "/teachers",
+      "statusCode": 308
+    },
+    {
       "source": "/login",
       "destination": "https://app.suqyainstitute.com/login",
       "statusCode": 308

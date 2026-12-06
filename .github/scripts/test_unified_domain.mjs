@@ -25,6 +25,7 @@ test('public intake stays on the visible host and account paths move to the app 
   }
   for (const r of config.redirects) {
     if (r.destination.startsWith(appOrigin)) continue;
+    if (/^\/[a-z0-9-]*\.html$/.test(r.source)) continue; // .html duplicates, tested below
     assert.ok(r.has?.some(h => h.type === 'host'), `${r.source} must be host-conditioned`);
     assert.ok(r.destination.startsWith('https://suqyainstitute.com/'));
   }
@@ -86,4 +87,20 @@ test('the marketing host is not installable as the portal app', () => {
   assert.doesNotMatch(html, /\/manifest\.webmanifest/);
   assert.doesNotMatch(html, /install\.[0-9a-f]{8}\.js|installAppDialog|data-install-app/);
   assert.equal((html.match(/href="https:\/\/app\.suqyainstitute\.com\/login#install-app"/g) ?? []).length, 3);
+});
+
+test('every .html twin of a public page redirects (308) to its one clean URL', () => {
+  const pages = config.rewrites.filter(r => r.destination === `${r.source}.html`);
+  assert.ok(pages.length >= 11);
+  for (const page of pages) {
+    const r = config.redirects.find(x => x.source === page.destination);
+    assert.equal(r?.destination, page.source, `${page.destination} must redirect`);
+    assert.equal(r?.statusCode, 308);
+    assert.equal(r?.has, undefined);
+  }
+  const home = config.redirects.find(x => x.source === '/index.html');
+  assert.equal(home?.destination, '/');
+  assert.equal(home?.statusCode, 308);
+  // A clean URL must never redirect, or it would loop with its rewrite.
+  for (const page of pages) assert.ok(!config.redirects.some(x => x.source === page.source));
 });
