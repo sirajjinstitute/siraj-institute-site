@@ -125,7 +125,7 @@
       ]
     },
     {
-      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|tajweed-rules|noorani-qaida|teachers)",
+      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|tajweed-rules|noorani-qaida|learn-to-read-quran|makharij-al-huruf|teachers)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -210,6 +210,16 @@
     {
       "source": "/noorani-qaida.html",
       "destination": "/noorani-qaida",
+      "statusCode": 308
+    },
+    {
+      "source": "/learn-to-read-quran.html",
+      "destination": "/learn-to-read-quran",
+      "statusCode": 308
+    },
+    {
+      "source": "/makharij-al-huruf.html",
+      "destination": "/makharij-al-huruf",
       "statusCode": 308
     },
     {
@@ -451,6 +461,14 @@
     {
       "source": "/curriculum/:path*",
       "destination": "https://siraj-lms.vercel.app/curriculum/:path*"
+    },
+    {
+      "source": "/learn-to-read-quran",
+      "destination": "/learn-to-read-quran.html"
+    },
+    {
+      "source": "/makharij-al-huruf",
+      "destination": "/makharij-al-huruf.html"
     },
     {
       "source": "/tajweed-rules",

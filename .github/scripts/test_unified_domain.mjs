@@ -45,7 +45,7 @@ test('framework assets, lesson figures and API calls have their own upstream rou
   const local = { '/privacy': '/privacy.html', '/terms': '/terms.html', '/refund-policy': '/refund-policy.html' };
   for (const slug of ['online-quran-classes-for-kids-uk', 'online-quran-classes-for-kids-usa', 'quran-for-non-arabic-speakers',
     'free-quran-trial-class', 'tajweed-for-kids', 'noorani-qaida-online', 'islamic-studies-for-kids', 'teachers',
-    'tajweed-rules', 'noorani-qaida']) local[`/${slug}`] = `/${slug}.html`;
+    'tajweed-rules', 'noorani-qaida', 'learn-to-read-quran', 'makharij-al-huruf']) local[`/${slug}`] = `/${slug}.html`;
   assert.ok(config.rewrites.every(r => r.destination.startsWith(upstream + '/') || local[r.source] === r.destination));
 });
 
