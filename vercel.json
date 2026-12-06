@@ -125,7 +125,7 @@
       ]
     },
     {
-      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|teachers)",
+      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|tajweed-rules|noorani-qaida|teachers)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -205,6 +205,16 @@
     {
       "source": "/teachers.html",
       "destination": "/teachers",
+      "statusCode": 308
+    },
+    {
+      "source": "/noorani-qaida.html",
+      "destination": "/noorani-qaida",
+      "statusCode": 308
+    },
+    {
+      "source": "/tajweed-rules.html",
+      "destination": "/tajweed-rules",
       "statusCode": 308
     },
     {
@@ -441,6 +451,14 @@
     {
       "source": "/curriculum/:path*",
       "destination": "https://siraj-lms.vercel.app/curriculum/:path*"
+    },
+    {
+      "source": "/tajweed-rules",
+      "destination": "/tajweed-rules.html"
+    },
+    {
+      "source": "/noorani-qaida",
+      "destination": "/noorani-qaida.html"
     }
   ]
 }
