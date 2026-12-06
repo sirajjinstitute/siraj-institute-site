@@ -125,7 +125,7 @@
       ]
     },
     {
-      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|tajweed-rules|noorani-qaida|teachers)",
+      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|online-quran-memorization-hifz|online-quran-classes-for-adults|female-quran-teacher-online|tajweed-rules|noorani-qaida|learn-to-read-quran|makharij-al-huruf|teachers)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -210,6 +210,31 @@
     {
       "source": "/noorani-qaida.html",
       "destination": "/noorani-qaida",
+      "statusCode": 308
+    },
+    {
+      "source": "/learn-to-read-quran.html",
+      "destination": "/learn-to-read-quran",
+      "statusCode": 308
+    },
+    {
+      "source": "/makharij-al-huruf.html",
+      "destination": "/makharij-al-huruf",
+      "statusCode": 308
+    },
+    {
+      "source": "/online-quran-memorization-hifz.html",
+      "destination": "/online-quran-memorization-hifz",
+      "statusCode": 308
+    },
+    {
+      "source": "/online-quran-classes-for-adults.html",
+      "destination": "/online-quran-classes-for-adults",
+      "statusCode": 308
+    },
+    {
+      "source": "/female-quran-teacher-online.html",
+      "destination": "/female-quran-teacher-online",
       "statusCode": 308
     },
     {
@@ -451,6 +476,26 @@
     {
       "source": "/curriculum/:path*",
       "destination": "https://siraj-lms.vercel.app/curriculum/:path*"
+    },
+    {
+      "source": "/learn-to-read-quran",
+      "destination": "/learn-to-read-quran.html"
+    },
+    {
+      "source": "/makharij-al-huruf",
+      "destination": "/makharij-al-huruf.html"
+    },
+    {
+      "source": "/online-quran-memorization-hifz",
+      "destination": "/online-quran-memorization-hifz.html"
+    },
+    {
+      "source": "/online-quran-classes-for-adults",
+      "destination": "/online-quran-classes-for-adults.html"
+    },
+    {
+      "source": "/female-quran-teacher-online",
+      "destination": "/female-quran-teacher-online.html"
     },
     {
       "source": "/tajweed-rules",

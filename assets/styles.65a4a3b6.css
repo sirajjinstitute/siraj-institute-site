@@ -944,3 +944,8 @@ p{text-wrap:pretty}
 .bk-list li+li{margin-top:8px}
 .bk-dl dt{font-weight:700;color:var(--navy);margin-top:12px}
 .bk-dl dd{margin:4px 0 0}
+.tj-b{color:#1d4ed8;background:none}
+.tj-r{color:#b91c1c;background:none}
+.tj-m{color:#6b7280;background:none}
+.bk-fig{margin:20px auto 0;text-align:center}
+.bk-fig img{max-width:100%;height:auto;border-radius:12px;background:#fff}
