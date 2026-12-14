@@ -148,6 +148,11 @@
   ],
   "redirects": [
     {
+      "source": "/assets/gtm.4fcbfec5.js",
+      "destination": "/assets/gtm.85627b20.js",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "statusCode": 308
