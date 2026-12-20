@@ -41,6 +41,8 @@ PUBLIC = [
     "robots.txt",
     "llms.txt",
     "sitemap.xml",
+    # IndexNow key: lets Bing and other IndexNow engines accept recrawl pings.
+    "385bb3ad019a4df3a5ce4096d0786e74.txt",
     "site.webmanifest",
     "favicon.ico",
     "favicon-48x48.png",
