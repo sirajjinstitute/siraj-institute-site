@@ -1,0 +1,74 @@
+name: IndexNow ping
+
+# After every successful Production deploy, tell Bing and the other IndexNow
+# engines which public pages changed, so they recrawl them without anyone
+# having to remember. Google does not use IndexNow; it reads sitemap.xml from
+# Search Console.
+#
+# Vercel reports each deploy to GitHub as a deployment with environment
+# "Production" or "Preview"; only successful Production ones run this job.
+# The job runs after the site is live, so it can never block or break a deploy.
+# The IndexNow key is public by design (served at the site root): no secret.
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Submit every sitemap URL, not only the changed ones
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    name: Submit changed pages to IndexNow
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the deployed commit
+        # Same pinned commit as the other workflows (refs/tags/v5.1.0).
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find the previous successful Production deploy
+        id: base
+        if: github.event_name == 'deployment_status'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CURRENT_ID: ${{ github.event.deployment.id }}
+          CURRENT_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          base=""
+          for row in $(gh api "repos/$REPO/deployments?environment=Production&per_page=20" \
+                         --jq '.[] | "\(.id):\(.sha)"'); do
+            id="${row%%:*}"; sha="${row#*:}"
+            [ "$id" = "$CURRENT_ID" ] && continue
+            [ "$sha" = "$CURRENT_SHA" ] && continue
+            state=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].state // ""')
+            if [ "$state" = "success" ]; then base="$sha"; break; fi
+          done
+          echo "Previous Production commit: ${base:-none}"
+          echo "sha=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Submit to IndexNow
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+          HEAD_SHA: ${{ github.event.deployment.sha || github.sha }}
+          ALL: ${{ inputs.all && '--all' || '' }}
+        run: node .github/scripts/indexnow_ping.mjs $ALL
