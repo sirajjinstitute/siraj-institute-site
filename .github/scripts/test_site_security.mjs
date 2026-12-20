@@ -63,6 +63,14 @@ test('search metadata is complete and consistent', () => {
   assert.match(notFound, /<meta name="robots" content="noindex">/);
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const org = ld.find(d => d['@type'] === 'EducationalOrganization');
+  // The profile links must be Suqya's real handles (checked against YouTube and Instagram on 2026-12-20).
+  assert.ok(org.sameAs.includes('https://www.youtube.com/@suqyainstitute'), 'sameAs has the real YouTube handle');
+  assert.ok(org.sameAs.includes('https://www.instagram.com/suqyainstitute'), 'sameAs has the real Instagram handle');
+  for (const page of readdirSync('.').filter(f => f.endsWith('.html'))) {
+    const text = readFileSync(page, 'utf8');
+    assert.doesNotMatch(text, /@syqyainstitute/, `${page} has no misspelled YouTube handle`);
+    assert.doesNotMatch(text, /instagram\.com\/suqyainst(?!itute)/, `${page} has no old Instagram handle`);
+  }
   // The schema's profile links must be the ones the footer shows.
   for (const url of org.sameAs) {
     const handle = url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
