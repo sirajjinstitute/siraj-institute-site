@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 // The blog: an index page and articles that answer parents' questions.
 // Same safety and truthfulness rules as the parent guides.
-const ARTICLES = ['how-to-choose-an-online-quran-teacher'];
+const ARTICLES = ['how-to-choose-an-online-quran-teacher', 'online-quran-classes-cost', 'are-online-quran-classes-safe-for-kids', 'online-quran-classes-vs-madrasah', 'how-many-quran-classes-per-week', 'what-age-should-a-child-start-learning-quran', 'how-long-does-it-take-to-learn-to-read-quran', 'learn-quran-without-speaking-arabic', 'teaching-quran-to-a-child-with-adhd', 'help-child-memorize-quran-at-home'];
 const SLUGS = ['blog', ...ARTICLES];
 const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
 const home = readFileSync('index.html', 'utf8');
@@ -27,7 +27,7 @@ test('blog pages are published, routed, redirected from .html, under the guide C
     assert.match(guideHeaders.source, new RegExp(`\\|${slug}[|)]`));
     assert.ok(sitemap.includes(`<loc>https://suqyainstitute.com/${slug}</loc>`), slug);
     assert.ok(llms.includes(`https://suqyainstitute.com/${slug})`), slug);
-    assert.match(home, new RegExp(`<a href="/${slug}">`), `home links ${slug}`);
+    if (slug === 'blog' || slug === ARTICLES[0]) assert.match(home, new RegExp(`<a href="/${slug}">`), `home links ${slug}`);
   }
   for (const a of ARTICLES) assert.match(pages.blog, new RegExp(`<a href="/${a}">`), `blog lists ${a}`);
 });

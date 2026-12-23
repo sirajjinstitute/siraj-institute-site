@@ -125,7 +125,7 @@
       ]
     },
     {
-      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|online-quran-memorization-hifz|online-quran-classes-for-adults|female-quran-teacher-online|tajweed-rules|noorani-qaida|learn-to-read-quran|makharij-al-huruf|blog|how-to-choose-an-online-quran-teacher|teachers)",
+      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|online-quran-memorization-hifz|online-quran-classes-for-adults|female-quran-teacher-online|tajweed-rules|noorani-qaida|learn-to-read-quran|makharij-al-huruf|blog|how-to-choose-an-online-quran-teacher|online-quran-classes-cost|are-online-quran-classes-safe-for-kids|online-quran-classes-vs-madrasah|how-many-quran-classes-per-week|what-age-should-a-child-start-learning-quran|how-long-does-it-take-to-learn-to-read-quran|learn-quran-without-speaking-arabic|teaching-quran-to-a-child-with-adhd|help-child-memorize-quran-at-home|teachers)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -250,6 +250,51 @@
     {
       "source": "/how-to-choose-an-online-quran-teacher.html",
       "destination": "/how-to-choose-an-online-quran-teacher",
+      "statusCode": 308
+    },
+    {
+      "source": "/online-quran-classes-cost.html",
+      "destination": "/online-quran-classes-cost",
+      "statusCode": 308
+    },
+    {
+      "source": "/are-online-quran-classes-safe-for-kids.html",
+      "destination": "/are-online-quran-classes-safe-for-kids",
+      "statusCode": 308
+    },
+    {
+      "source": "/online-quran-classes-vs-madrasah.html",
+      "destination": "/online-quran-classes-vs-madrasah",
+      "statusCode": 308
+    },
+    {
+      "source": "/how-many-quran-classes-per-week.html",
+      "destination": "/how-many-quran-classes-per-week",
+      "statusCode": 308
+    },
+    {
+      "source": "/what-age-should-a-child-start-learning-quran.html",
+      "destination": "/what-age-should-a-child-start-learning-quran",
+      "statusCode": 308
+    },
+    {
+      "source": "/how-long-does-it-take-to-learn-to-read-quran.html",
+      "destination": "/how-long-does-it-take-to-learn-to-read-quran",
+      "statusCode": 308
+    },
+    {
+      "source": "/learn-quran-without-speaking-arabic.html",
+      "destination": "/learn-quran-without-speaking-arabic",
+      "statusCode": 308
+    },
+    {
+      "source": "/teaching-quran-to-a-child-with-adhd.html",
+      "destination": "/teaching-quran-to-a-child-with-adhd",
+      "statusCode": 308
+    },
+    {
+      "source": "/help-child-memorize-quran-at-home.html",
+      "destination": "/help-child-memorize-quran-at-home",
       "statusCode": 308
     },
     {
@@ -430,6 +475,42 @@
     {
       "source": "/how-to-choose-an-online-quran-teacher",
       "destination": "/how-to-choose-an-online-quran-teacher.html"
+    },
+    {
+      "source": "/online-quran-classes-cost",
+      "destination": "/online-quran-classes-cost.html"
+    },
+    {
+      "source": "/are-online-quran-classes-safe-for-kids",
+      "destination": "/are-online-quran-classes-safe-for-kids.html"
+    },
+    {
+      "source": "/online-quran-classes-vs-madrasah",
+      "destination": "/online-quran-classes-vs-madrasah.html"
+    },
+    {
+      "source": "/how-many-quran-classes-per-week",
+      "destination": "/how-many-quran-classes-per-week.html"
+    },
+    {
+      "source": "/what-age-should-a-child-start-learning-quran",
+      "destination": "/what-age-should-a-child-start-learning-quran.html"
+    },
+    {
+      "source": "/how-long-does-it-take-to-learn-to-read-quran",
+      "destination": "/how-long-does-it-take-to-learn-to-read-quran.html"
+    },
+    {
+      "source": "/learn-quran-without-speaking-arabic",
+      "destination": "/learn-quran-without-speaking-arabic.html"
+    },
+    {
+      "source": "/teaching-quran-to-a-child-with-adhd",
+      "destination": "/teaching-quran-to-a-child-with-adhd.html"
+    },
+    {
+      "source": "/help-child-memorize-quran-at-home",
+      "destination": "/help-child-memorize-quran-at-home.html"
     },
     {
       "source": "/apply",
