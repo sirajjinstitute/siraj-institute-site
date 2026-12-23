@@ -151,4 +151,5 @@ test('Google Advanced Consent Mode: GA4 cookieless until Accept, GTM only after 
   assert.match(privacy, /id="enhanced-conversions"/);
   assert.match(privacy, /never send Meta, TikTok or Snapchat your name, email, phone number or any information about your child/);
   assert.doesNotMatch(privacy, /These pixels run for every visitor/);
+  assert.doesNotMatch(privacy, /We never send them your name, email, phone number/, 'no line may still say ad platforms never get the (hashed) email / phone');
 });
