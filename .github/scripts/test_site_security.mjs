@@ -109,18 +109,20 @@ test('the site publishes only the official WhatsApp number', () => {
   assert.match(app, /const waNumber = '201032032598';/);
 });
 
-test('nothing that sets ad or analytics cookies loads before Accept (owner 2026-12-23), and every page asks', () => {
+test('Google Advanced Consent Mode: GA4 cookieless until Accept, GTM only after Accept, and every page asks (owner 2026-12-23)', () => {
   const read = (re) => readdirSync('assets').filter(f => re.test(f)).map(f => readFileSync(`assets/${f}`, 'utf8'));
   const analytics = read(/^analytics\.[0-9a-f]{8}\.js$/);
   const gtm = read(/^gtm\.[0-9a-f]{8}\.js$/);
   assert.equal(analytics.length, 1);
   assert.equal(gtm.length, 1);
   const js = analytics[0];
-  // The tag is created only inside startAnalytics, reached only from a stored or fresh "granted".
+  // GA4 starts for every visitor, but only after the denied defaults; "granted" only via grantAll (Accept).
   const start = js.indexOf('function startAnalytics');
   assert.ok(start > 0 && js.indexOf('googletagmanager.com') > start);
-  assert.match(js, /var REQUIRE_ANALYTICS_CONSENT = true;/);
-  assert.match(js, /if \(choice === 'granted'\) \{\n\s+grantAll\(\);\n\s+\} else if \(!REQUIRE_ANALYTICS_CONSENT\) \{/);
+  assert.match(js, /if \(choice === 'granted'\) grantAll\(\);\n\s+else startAnalytics\(\);/);
+  assert.equal((js.match(/consentUpdate\('granted'\)/g) ?? []).length, 1);
+  assert.ok(js.indexOf("consentUpdate('granted')") > js.indexOf('function grantAll'));
+  assert.match(js, /gtag\('set', 'ads_data_redaction', true\)/);
   // Consent Mode v2 defaults go out before anything else, denied for all four signals.
   const defaults = js.indexOf("gtag('consent', 'default'");
   assert.ok(defaults > 0 && defaults < start);
@@ -144,7 +146,8 @@ test('nothing that sets ad or analytics cookies loads before Accept (owner 2026-
     assert.match(page, /id="cookieSettings"[^>]*>Cookie settings<\/button>/, f);
   }
   const privacy = readFileSync('privacy.html', 'utf8');
-  assert.match(privacy, /None of these pixels or analytics cookies load until you press &ldquo;Accept&rdquo;/);
+  assert.match(privacy, /Meta, TikTok and Snapchat load only after you press &ldquo;Accept&rdquo;/);
+  assert.match(privacy, /they set no cookies and send nothing that identifies you or your device/);
   assert.match(privacy, /id="enhanced-conversions"/);
   assert.match(privacy, /never send Meta, TikTok or Snapchat your name, email, phone number or any information about your child/);
   assert.doesNotMatch(privacy, /These pixels run for every visitor/);
