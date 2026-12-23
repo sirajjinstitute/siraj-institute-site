@@ -1,11 +1,13 @@
-/* Google Analytics 4, loaded only after the visitor agrees.
+/* Google Analytics 4 and the cookie choice.
  *
- * Owner decision 2026-11-15: Google Analytics runs for every visitor, like the
- * advertising pixels loaded by the app loader, with no consent gate. The
- * home page bar is an informational notice with a single "OK" that only hides
- * it (separate storage key). To restore the old gate (GA only after a stored
- * "granted") set REQUIRE_ANALYTICS_CONSENT to true and bring back the
- * Accept/Reject buttons in index.html.
+ * Owner decisions 2026-12-23 («حطها في سياسة الخصوصية وفعلها», then «الحل الوسط»): Google
+ * Advanced Consent Mode v2. GA4 loads for every visitor with consent "denied": no cookies,
+ * no identifiers, only cookieless pings Google uses for modelling. Accept stores the choice,
+ * sets the cookie suqya_ads_consent=1 on the whole suqyainstitute.com domain (read by the
+ * app's ad-pixel loader, also on /apply: Meta, TikTok, Snapchat and the hashed email / phone
+ * wait for it), sends Consent Mode "granted" and fires suqya:consent-granted (GTM waits for it).
+ * Reject keeps everything "denied" and clears Google's cookies.
+ * (2026-11-15 to 2026-12-23 everything ran for every visitor behind an informational notice.)
  *
  * The tag still stays off the render-critical path: it is
  * injected after the page load event and an idle gap, so it cannot compete
@@ -18,9 +20,24 @@
   var EXTRA_MEASUREMENT_IDS = ['G-667Q0LLEH2'];
   var ALL_IDS = [MEASUREMENT_ID].concat(EXTRA_MEASUREMENT_IDS);
   var TAG_ELEMENT_ID = 'ga4-tag';
-  var REQUIRE_ANALYTICS_CONSENT = false;
   var CHOICE_KEY = 'suqya-analytics-consent';
-  var NOTICE_KEY = 'suqya-cookie-notice';
+  var ADS_COOKIE = 'suqya_ads_consent';
+  var COOKIE_MAX_AGE = 15552000; /* 180 days */
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* Google Consent Mode v2: everything denied until the visitor accepts. */
+  if (!window.suqyaConsentDefaults) {
+    window.suqyaConsentDefaults = true;
+    gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('set', 'ads_data_redaction', true);
+    gtag('set', 'url_passthrough', true);
+  }
+  function consentUpdate(value) {
+    gtag('consent', 'update', { ad_storage: value, analytics_storage: value, ad_user_data: value, ad_personalization: value });
+  }
 
   /* Browser storage can be blocked (private mode, strict settings). Without
      it the bar simply asks again on the next visit; nothing loads unasked. */
@@ -31,22 +48,20 @@
     try { window.localStorage.setItem(CHOICE_KEY, value); } catch (e) { /* not remembered */ }
   }
 
-  function noticeSeen() {
-    try { return window.localStorage.getItem(NOTICE_KEY) === '1'; } catch (e) { return false; }
+  /* The consent cookie the app's ad-pixel loader and the application form read.
+     On suqyainstitute.com it covers every subdomain; on a preview host it stays on that host. */
+  function cookieDomain() {
+    var host = window.location.hostname;
+    return /(^|\.)suqyainstitute\.com$/.test(host) ? '; Domain=.suqyainstitute.com' : '';
   }
-  function saveNoticeSeen() {
-    try { window.localStorage.setItem(NOTICE_KEY, '1'); } catch (e) { /* not remembered */ }
+  function setAdsCookie(on) {
+    document.cookie = ADS_COOKIE + '=' + (on ? '1; Max-Age=' + COOKIE_MAX_AGE : '; Max-Age=0') + '; Path=/; SameSite=Lax; Secure' + cookieDomain();
   }
 
   var started = false;
   function startAnalytics() {
     if (started) return;
     started = true;
-    ALL_IDS.forEach(function (id) { window['ga-disable-' + id] = false; });
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    window.gtag = gtag;
 
     /* Keep the destination configured before any interaction events can
        queue, but send the single page view only after the tag is ready. */
@@ -85,11 +100,9 @@
     }
   }
 
-  /* Turning analytics off after it ran: Google's documented opt-out flag
-     stops further hits on this page, and its first-party cookies are cleared
-     so nothing is kept. */
-  function stopAnalytics() {
-    ALL_IDS.forEach(function (id) { window['ga-disable-' + id] = true; });
+  /* Reject after Accept: consent goes back to "denied" (cookieless pings only)
+     and Google's first-party cookies are cleared so nothing is kept. */
+  function clearGoogleCookies() {
     var host = window.location.hostname;
     var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
     document.cookie.split(';').forEach(function (pair) {
@@ -99,6 +112,14 @@
         document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
       });
     });
+  }
+
+  /* One place that turns everything on: GA4 here, and (through the event) GTM and the ad pixels. */
+  function grantAll() {
+    setAdsCookie(true);
+    consentUpdate('granted');
+    startAnalytics();
+    try { window.dispatchEvent(new Event('suqya:consent-granted')); } catch (e) { /* old browser */ }
   }
 
   var bar = document.getElementById('cookieBar');
@@ -121,16 +142,16 @@
     bar.addEventListener('click', function (event) {
       var button = event.target.closest && event.target.closest('[data-consent]');
       if (!button) return;
-      if (button.getAttribute('data-consent') === 'ok') {
-        saveNoticeSeen();
-        hideBar();
-        if (settings && openedFromSettings) settings.focus();
-        return;
-      }
       var accepted = button.getAttribute('data-consent') === 'accept';
       saveChoice(accepted ? 'granted' : 'denied');
       hideBar();
-      if (accepted) startAnalytics(); else stopAnalytics();
+      if (accepted) {
+        grantAll();
+      } else {
+        setAdsCookie(false);
+        consentUpdate('denied');
+        clearGoogleCookies();
+      }
       if (settings && openedFromSettings) settings.focus();
     });
   }
@@ -140,6 +161,7 @@
   }
 
   var choice = readChoice();
-  if (!REQUIRE_ANALYTICS_CONSENT || choice === 'granted') startAnalytics();
-  if (!noticeSeen()) showBar();
+  if (choice === 'granted') grantAll();
+  else startAnalytics();
+  if (choice !== 'granted' && choice !== 'denied') showBar();
 })();

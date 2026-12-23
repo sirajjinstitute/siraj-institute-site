@@ -85,8 +85,8 @@ test('the Privacy Policy and Terms pages are published, routed, linked and locke
     assert.ok(config.rewrites.some(r => r.source === `/${page}` && r.destination === `/${page}.html`), `/${page} is routed`);
     assert.match(html, new RegExp(`<a href="/${page}">`), `the home page footer links /${page}`);
     assert.match(file, new RegExp(`<link rel="canonical" href="https://suqyainstitute\\.com/${page}">`));
-    // The only script on the legal pages is the ad-pixel loader from the app domain; no inline script.
-    assert.deepEqual([...file.matchAll(/<script\b[^>]*>/g)].map(m => m[0]), ['<script src="https://app.suqyainstitute.com/ad-pixels-loader.js" defer>']);
+    // The legal pages load only the consent-gated GTM asset and the ad-pixel loader (both wait for Accept); no inline script.
+    assert.deepEqual([...file.matchAll(/<script\b[^>]*>/g)].map(m => m[0].replace(/gtm\.[0-9a-f]{8}\.js/, 'gtm.HASH.js')), ['<script src="/assets/gtm.HASH.js" defer>', '<script src="https://app.suqyainstitute.com/ad-pixels-loader.js" defer>']);
     assert.doesNotMatch(file, /\sstyle="|\son[a-z]+="|javascript:/i);
     const csp = headerFor('/:page(privacy|terms|refund-policy)', 'Content-Security-Policy');
     assert.doesNotMatch(csp, /script-src[^;]*'(self|unsafe-inline|unsafe-eval)'/);
@@ -109,21 +109,46 @@ test('the site publishes only the official WhatsApp number', () => {
   assert.match(app, /const waNumber = '201032032598';/);
 });
 
-test('Google Analytics runs for every visitor behind one restore flag, and the home page bar is an informational notice', () => {
-  const analytics = readdirSync('assets').filter(f => /^analytics\.[0-9a-f]{8}\.js$/.test(f)).map(f => readFileSync(`assets/${f}`, 'utf8'));
+test('Google Advanced Consent Mode: GA4 cookieless until Accept, GTM only after Accept, and every page asks (owner 2026-12-23)', () => {
+  const read = (re) => readdirSync('assets').filter(f => re.test(f)).map(f => readFileSync(`assets/${f}`, 'utf8'));
+  const analytics = read(/^analytics\.[0-9a-f]{8}\.js$/);
+  const gtm = read(/^gtm\.[0-9a-f]{8}\.js$/);
   assert.equal(analytics.length, 1);
+  assert.equal(gtm.length, 1);
   const js = analytics[0];
-  // The tag and gtag are created only inside startAnalytics, reached only from a stored or fresh "granted".
+  // GA4 starts for every visitor, but only after the denied defaults; "granted" only via grantAll (Accept).
   const start = js.indexOf('function startAnalytics');
-  assert.ok(start > 0);
-  assert.ok(js.indexOf('googletagmanager.com') > start && js.indexOf('window.gtag = gtag') > start);
-  assert.match(js, /var REQUIRE_ANALYTICS_CONSENT = false;/);
-  assert.match(js, /if \(!REQUIRE_ANALYTICS_CONSENT \|\| choice === 'granted'\) startAnalytics\(\);/);
-  assert.match(js, /accepted \? 'granted' : 'denied'/);
-  assert.match(html, /<div class="cookie-bar" id="cookieBar"[^>]*hidden>/);
-  assert.match(html, /data-consent="ok">OK<\/button>/);
-  assert.doesNotMatch(html, /data-consent="(reject|accept)"/);
-  assert.match(html, /id="cookieSettings"[^>]*>Cookie notice<\/button>/);
-  assert.match(readFileSync('privacy.html', 'utf8'), /These pixels run for every visitor/);
-  assert.match(readFileSync('privacy.html', 'utf8'), /never send them your name, email, phone number or any information about your child/);
+  assert.ok(start > 0 && js.indexOf('googletagmanager.com') > start);
+  assert.match(js, /if \(choice === 'granted'\) grantAll\(\);\n\s+else startAnalytics\(\);/);
+  assert.equal((js.match(/consentUpdate\('granted'\)/g) ?? []).length, 1);
+  assert.ok(js.indexOf("consentUpdate('granted')") > js.indexOf('function grantAll'));
+  assert.match(js, /gtag\('set', 'ads_data_redaction', true\)/);
+  // Consent Mode v2 defaults go out before anything else, denied for all four signals.
+  const defaults = js.indexOf("gtag('consent', 'default'");
+  assert.ok(defaults > 0 && defaults < start);
+  for (const k of ['ad_storage', 'analytics_storage', 'ad_user_data', 'ad_personalization']) assert.match(js, new RegExp(`${k}: 'denied'`));
+  // Accept sets the shared cookie the app's pixel loader reads, then tells GTM and the loader.
+  assert.match(js, /var ADS_COOKIE = 'suqya_ads_consent';/);
+  assert.match(js, /Domain=\.suqyainstitute\.com/);
+  assert.match(js, /new Event\('suqya:consent-granted'\)/);
+  assert.doesNotMatch(js, /data-consent.*ok/);
+  // GTM waits for the same choice.
+  assert.match(gtm[0], /getItem\('suqya-analytics-consent'\)/);
+  assert.match(gtm[0], /if \(choice === 'granted'\) load\(\);\n\s+else w\.addEventListener\('suqya:consent-granted', load, \{ once: true \}\);/);
+  // Every page that loads analytics.js offers Reject and Accept, never a bare OK.
+  for (const f of readdirSync('.').filter(f => f.endsWith('.html'))) {
+    const page = readFileSync(f, 'utf8');
+    if (!/\/assets\/analytics\.[0-9a-f]{8}\.js/.test(page)) continue;
+    assert.match(page, /<div class="cookie-bar" id="cookieBar"[^>]*hidden>/, f);
+    assert.match(page, /data-consent="reject">Reject<\/button>/, f);
+    assert.match(page, /data-consent="accept">Accept<\/button>/, f);
+    assert.doesNotMatch(page, /data-consent="ok"/, f);
+    assert.match(page, /id="cookieSettings"[^>]*>Cookie settings<\/button>/, f);
+  }
+  const privacy = readFileSync('privacy.html', 'utf8');
+  assert.match(privacy, /Meta, TikTok and Snapchat load only after you press &ldquo;Accept&rdquo;/);
+  assert.match(privacy, /they set no cookies and send nothing that identifies you or your device/);
+  assert.match(privacy, /id="enhanced-conversions"/);
+  assert.match(privacy, /never send Meta, TikTok or Snapchat your name, email, phone number or any information about your child/);
+  assert.doesNotMatch(privacy, /These pixels run for every visitor/);
 });
