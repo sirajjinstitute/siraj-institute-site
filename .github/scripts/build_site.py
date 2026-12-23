@@ -38,6 +38,8 @@ PUBLIC = [
     "learn-to-read-quran.html",
     "makharij-al-huruf.html",
     "noorani-qaida.html",
+    "blog.html",
+    "how-to-choose-an-online-quran-teacher.html",
     "robots.txt",
     "llms.txt",
     "sitemap.xml",
