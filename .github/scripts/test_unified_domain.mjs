@@ -47,7 +47,8 @@ test('framework assets, lesson figures and API calls have their own upstream rou
     'free-quran-trial-class', 'tajweed-for-kids', 'noorani-qaida-online', 'islamic-studies-for-kids', 'teachers',
     'tajweed-rules', 'noorani-qaida', 'learn-to-read-quran', 'makharij-al-huruf',
     'online-quran-memorization-hifz', 'online-quran-classes-for-adults', 'female-quran-teacher-online',
-    'blog', 'how-to-choose-an-online-quran-teacher']) local[`/${slug}`] = `/${slug}.html`;
+    'blog', 'how-to-choose-an-online-quran-teacher',
+    'online-quran-classes-cost', 'are-online-quran-classes-safe-for-kids', 'online-quran-classes-vs-madrasah', 'how-many-quran-classes-per-week', 'what-age-should-a-child-start-learning-quran', 'how-long-does-it-take-to-learn-to-read-quran', 'learn-quran-without-speaking-arabic', 'teaching-quran-to-a-child-with-adhd', 'help-child-memorize-quran-at-home']) local[`/${slug}`] = `/${slug}.html`;
   assert.ok(config.rewrites.every(r => r.destination.startsWith(upstream + '/') || local[r.source] === r.destination));
 });
 
