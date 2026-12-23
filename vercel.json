@@ -125,7 +125,7 @@
       ]
     },
     {
-      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|online-quran-memorization-hifz|online-quran-classes-for-adults|female-quran-teacher-online|tajweed-rules|noorani-qaida|learn-to-read-quran|makharij-al-huruf|teachers)",
+      "source": "/:page(online-quran-classes-for-kids-uk|online-quran-classes-for-kids-usa|quran-for-non-arabic-speakers|free-quran-trial-class|tajweed-for-kids|noorani-qaida-online|islamic-studies-for-kids|online-quran-memorization-hifz|online-quran-classes-for-adults|female-quran-teacher-online|tajweed-rules|noorani-qaida|learn-to-read-quran|makharij-al-huruf|blog|how-to-choose-an-online-quran-teacher|teachers)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -240,6 +240,16 @@
     {
       "source": "/tajweed-rules.html",
       "destination": "/tajweed-rules",
+      "statusCode": 308
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "statusCode": 308
+    },
+    {
+      "source": "/how-to-choose-an-online-quran-teacher.html",
+      "destination": "/how-to-choose-an-online-quran-teacher",
       "statusCode": 308
     },
     {
@@ -412,6 +422,14 @@
     {
       "source": "/teachers",
       "destination": "/teachers.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/how-to-choose-an-online-quran-teacher",
+      "destination": "/how-to-choose-an-online-quran-teacher.html"
     },
     {
       "source": "/apply",
