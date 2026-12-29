@@ -1,0 +1,28 @@
+/* Home page only: the short intro video under the hero. The look (buttons,
+   colours, type) comes from the main stylesheet. */
+.watch{background:linear-gradient(180deg,#06142a,var(--navy));padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,110px)}
+.watch-in{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:clamp(40px,8vw,120px);max-width:940px}
+.watch h2{font-size:clamp(32px,4vw,52px);margin-top:12px}
+.watch-points{display:grid;gap:14px;margin-top:24px;font-size:18px;color:#e8edf3}
+.watch-points li{display:flex;align-items:center;gap:12px}
+.watch-points svg{width:22px;height:22px;flex:none;color:var(--gold)}
+.watch-cta{margin-top:30px}
+.watch-text{margin-top:22px;color:var(--on-navy-soft);font-size:16px}
+.watch-text summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+.watch-text p{margin-top:8px;max-width:56ch}
+.watch-media{position:relative;width:100%;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#04122a;box-shadow:0 0 0 1px var(--line-gold),0 26px 60px rgba(0,0,0,.42)}
+.watch-media video{display:block;width:100%;height:100%;object-fit:cover}
+.watch-play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;width:100%;padding:0 0 11%;border:0;background:none;cursor:pointer}
+.watch-play:focus-visible{outline-offset:-6px;border-radius:22px}
+.watch-play .btn{pointer-events:none;gap:8px;padding:0 24px}
+.watch-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(4,16,31,.97);text-align:center}
+.watch-end p{font:700 27px/1.2 var(--f-display);color:#fff}
+@media (max-width:760px){
+  .watch-in{grid-template-columns:minmax(0,1fr);gap:26px}
+  .watch-copy{display:contents}
+  .watch-head{text-align:center}
+  .watch-media{order:1;width:min(100%,280px);margin-inline:auto}
+  .watch-more{order:2;width:min(100%,420px);margin-inline:auto}
+  .watch-points{margin-top:4px;font-size:17px}
+  .watch-cta{width:100%;margin-top:24px}
+}

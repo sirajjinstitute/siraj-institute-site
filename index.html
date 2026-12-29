@@ -126,12 +126,14 @@
 </script>
 
 <link rel="stylesheet" href="/assets/styles.65a4a3b6.css">
+<link rel="stylesheet" href="/assets/watch.24b3aaa8.css">
 <!-- Amiri's Arabic subsets (about 108 KB) stay inert until the visitor
      starts to move or nears the first Arabic word; app.js switches the
      media to "all". <noscript> keeps them for a visitor without script. -->
 <link rel="stylesheet" href="/assets/fonts-deferred.9949c3ed.css" media="print" data-late-css>
 <noscript><link rel="stylesheet" href="/assets/fonts-deferred.9949c3ed.css"></noscript>
 <script src="/assets/app.432aecae.js" defer></script>
+<script src="/assets/watch.580fac6c.js" defer></script>
 <!-- Google Analytics 4: injected from an idle callback after the load
      event, so it never competes with the first screen. -->
 <script src="/assets/analytics.92300597.js" defer></script>
@@ -237,7 +239,43 @@
       </ul>
     </div>
   </div>
-  <a href="#about" class="scroll-cue" aria-label="Scroll to the next section"><span></span></a>
+  <a href="#watch" class="scroll-cue" aria-label="Scroll to the next section"><span></span></a>
+</section>
+
+<!-- ============ WATCH: 15-second intro video ============
+     The poster and the video are served by the app under /brand, not from this
+     repository. watch.js loads the poster near the section and the video on Play. -->
+<section class="watch dark" id="watch" aria-labelledby="watch-title">
+  <div class="wrap watch-in">
+    <div class="watch-copy">
+      <div class="watch-head">
+        <p class="eyebrow">Watch</p>
+        <h2 id="watch-title">Suqya in 15&nbsp;seconds</h2>
+      </div>
+      <div class="watch-more">
+        <ul class="watch-points">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>One teacher, just for your child</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Parents follow every lesson</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>The first lesson is free</li>
+        </ul>
+        <a href="/apply" class="btn btn-gold btn-lg watch-cta">Book a free trial</a>
+        <details class="watch-text">
+          <summary>Read the words in the video</summary>
+          <p>&ldquo;Assalamu alaikum! Want to learn Quran? Learn with Suqya! One teacher, just for you! Mama and Baba follow every lesson! The first lesson is free! Book it with Suqya Institute today.&rdquo;</p>
+          <p>A young presenter speaks to the camera. The parent portal is shown with sample data, then the words &ldquo;Your first lesson is free. No payment. No commitment.&rdquo;</p>
+        </details>
+      </div>
+    </div>
+    <div class="watch-media">
+      <video width="540" height="960" preload="none" playsinline controls aria-label="Suqya in 15 seconds, video with on-screen captions" data-poster="/brand/suqya-intro-poster.4c3dfb36.webp" src="/brand/suqya-intro.7515721c.mp4"></video>
+      <button type="button" class="watch-play" hidden><span class="btn btn-gold"><svg aria-hidden="true"><use href="#i-play"/></svg>Play video</span></button>
+      <div class="watch-end" hidden>
+        <p>Your first lesson is free</p>
+        <a href="/apply" class="btn btn-gold">Book a free trial</a>
+        <button type="button" class="btn btn-ghost watch-again">Watch again</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ ABOUT: who we are, mission, vision, approach ============ -->
