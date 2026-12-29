@@ -126,13 +126,12 @@
 </script>
 
 <link rel="stylesheet" href="/assets/styles.65a4a3b6.css">
-<link rel="stylesheet" href="/assets/watch.24b3aaa8.css">
 <!-- Amiri's Arabic subsets (about 108 KB) stay inert until the visitor
      starts to move or nears the first Arabic word; app.js switches the
      media to "all". <noscript> keeps them for a visitor without script. -->
 <link rel="stylesheet" href="/assets/fonts-deferred.9949c3ed.css" media="print" data-late-css>
 <noscript><link rel="stylesheet" href="/assets/fonts-deferred.9949c3ed.css"></noscript>
-<script src="/assets/app.432aecae.js" defer></script>
+<script src="/assets/app.34fa84a0.js" defer></script>
 <script src="/assets/watch.580fac6c.js" defer></script>
 <!-- Google Analytics 4: injected from an idle callback after the load
      event, so it never competes with the first screen. -->
@@ -185,9 +184,9 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a href="#top" class="brand">
-      <img src="/assets/logo-128.de85d0d7.webp" alt="" width="128" height="135" decoding="async">
-      <span class="brand-txt"><strong>Suqya Institute</strong><span>Nourishes the soul with the Qur&rsquo;an</span></span>
+    <a href="#top" class="brand" aria-labelledby="brandName">
+      <picture><source type="image/avif" srcset="/assets/logo-128.c6fcc866.avif"><img src="/assets/logo-128.de85d0d7.webp" alt="" width="128" height="135" decoding="async"></picture>
+      <span class="brand-txt" id="brandName"><strong>Suqya Institute</strong><span>Nourishes the soul with the Qur&rsquo;an</span></span>
     </a>
     <nav class="links" id="navLinks" aria-label="Main">
       <a href="#about">About</a>
@@ -223,7 +222,8 @@
   <div class="motes" id="motes" aria-hidden="true"></div>
   <div class="hero-in">
     <div class="hero-copy">
-      <img class="hero-logo" src="/assets/logo-256.a197a34b.webp" alt="Suqya Institute" width="256" height="270" decoding="async">
+      <!-- Phones hide this logo: the empty image keeps them from downloading it beside the hero photograph. -->
+      <picture><source media="(max-width: 700px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><img class="hero-logo" src="/assets/logo-256.a197a34b.webp" alt="Suqya Institute" width="256" height="270" decoding="async"></picture>
       <p class="eyebrow in">Online Quran &amp; Arabic Institute</p>
       <h1 id="hero-title" class="in">Learn <span class="gold-text">Quran &amp; Arabic</span> online, one&nbsp;to&nbsp;one</h1>
       <p class="hero-lead in">Live private lessons with native tutors, including Al&#8209;Azhar graduates and female tutors for girls. Parents follow every lesson, ayah and recording in the Suqya portal.</p>
@@ -244,7 +244,9 @@
 
 <!-- ============ WATCH: 15-second intro video ============
      The poster and the video are served by the app under /brand, not from this
-     repository. watch.js loads the poster near the section and the video on Play. -->
+     repository. watch.js loads the poster near the section and the video on Play.
+     The stylesheet sits here, not in <head>, so it never holds back the hero. -->
+<link rel="stylesheet" href="/assets/watch.24b3aaa8.css">
 <section class="watch dark" id="watch" aria-labelledby="watch-title">
   <div class="wrap watch-in">
     <div class="watch-copy">

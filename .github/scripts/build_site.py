@@ -90,6 +90,13 @@ def main(argv: list[str]) -> int:
 
     count = sum(1 for p in out.rglob("*") if p.is_file())
     print(f"Built dist/: {count} public files.")
+
+    # Last, on the copy only: the sources stay readable (minify_assets.py).
+    sys.dont_write_bytecode = True  # no __pycache__ beside the scripts
+    import minify_assets
+
+    files, saved = minify_assets.run(out)
+    print(f"Minified {files} CSS and JS files, {saved} bytes less.")
     return 0
 
 
