@@ -144,6 +144,9 @@ test('Google Advanced Consent Mode: GA4 cookieless until Accept, GTM only after 
     assert.match(page, /data-consent="accept">Accept<\/button>/, f);
     assert.doesNotMatch(page, /data-consent="ok"/, f);
     assert.match(page, /id="cookieSettings"[^>]*>Cookie settings<\/button>/, f);
+    // Short, plain banner text (owner 2026-12-29); the details live in the Privacy Policy it links to.
+    assert.match(page, /<p>We use cookies to measure our ads\. Is that OK\? <a href="\/privacy#cookies">Privacy Policy<\/a><\/p>/, f);
+    assert.doesNotMatch(page, /scrambled \(hashed\)/, f);
   }
   const privacy = readFileSync('privacy.html', 'utf8');
   assert.match(privacy, /Meta, TikTok and Snapchat load only after you press &ldquo;Accept&rdquo;/);
