@@ -34,7 +34,9 @@ test('every real sitemap URL is a page the mapping can produce', () => {
   assert.ok(sitemap.size >= 19);
   for (const loc of sitemap.keys()) {
     const slug = loc.slice(SITE.length + 1);
-    assert.equal(urlForFile(slug === '' ? 'index.html' : `${slug}.html`), loc);
+    const french = slug.match(/^fr(?:\/(.+))?$/);
+    const file = french ? `i18n/fr/${french[1] ?? 'home'}.json` : slug === '' ? 'index.html' : `${slug}.html`;
+    assert.equal(urlForFile(file), loc);
   }
 });
 

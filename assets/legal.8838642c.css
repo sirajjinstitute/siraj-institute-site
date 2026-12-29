@@ -28,4 +28,6 @@
 .lg-foot-in{width:min(100% - 2*var(--m),var(--max));margin-inline:auto;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between;font-size:15px}
 .lg-foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 .lg-foot a{color:#fff;display:inline-block;padding:10px 0}
+.lg-bar .btn{white-space:nowrap}
+@media (max-width:380px){.lg-brand strong{display:none}}
 @media (max-width:560px){.lg-bar .btn{padding-inline:14px}.lg-brand strong{font-size:17px}.lg-table{font-size:14px}.lg-table th,.lg-table td{padding:8px}}

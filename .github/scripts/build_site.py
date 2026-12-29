@@ -7,7 +7,7 @@ workflows and scripts, editor tooling -- were downloadable from the live
 domain. This script publishes an explicit allowlist instead: anything not
 named here is never deployed. A new public file must be added to PUBLIC.
 
-Exit codes: 0 = built, 1 = a listed file is missing, 2 = usage error.
+Exit codes: 0 = built, 1 = a listed file or a French text is missing, 2 = usage error.
 """
 
 from __future__ import annotations
@@ -15,6 +15,8 @@ from __future__ import annotations
 import pathlib
 import shutil
 import sys
+
+import french_site
 
 # Files served from the site root.
 PUBLIC = [
@@ -87,6 +89,14 @@ def main(argv: list[str]) -> int:
         shutil.copy2(root / name, out / name)
     for name in PUBLIC_DIRS:
         shutil.copytree(root / name, out / name)
+
+    # French twins at /fr/... and the language links on both versions.
+    try:
+        french = french_site.build(root, out)
+    except (french_site.Missing, ValueError) as error:
+        print(f"French site: every text needs a French entry in i18n/fr/ (docs/FRENCH_SITE.md):\n{error}", file=sys.stderr)
+        return 1
+    print(f"French pages: {french}.")
 
     count = sum(1 for p in out.rglob("*") if p.is_file())
     print(f"Built dist/: {count} public files.")

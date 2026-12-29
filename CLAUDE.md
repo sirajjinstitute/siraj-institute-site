@@ -68,6 +68,9 @@ For meaningful UI changes test at least 320px, 375px, 430px, tablet, desktop. Re
 Maintain one canonical public URL consistent with Production routing; unique title/description; correct canonical/OG/schema URLs; valid sitemap/robots; semantic headings/internal links; truthful schema.
 Do not create thin AI SEO pages or schema for content/features that do not exist.
 
+## French pages
+Owner Decision (2026-12-29): every page has a French version under `/fr`, built from the English file and `i18n/fr/*.json`. Changing an English text needs its French entry in the same PR, or the build stops and lists it. Read `docs/FRENCH_SITE.md` first.
+
 ## Security and privacy
 Never expose private API keys, service-role/admin tokens, DB credentials, email/AI secrets, or privileged JWTs in frontend/public repo/browser storage.
 Sensitive operations belong server-side. Preserve relevant CSP/security headers; do not weaken CSP for a shortcut. Apply data minimization, especially for child/student data. Do not add tracking/external services without clear purpose and privacy/performance review.
