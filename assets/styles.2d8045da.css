@@ -132,6 +132,12 @@ p{text-wrap:pretty}
 .nav-login{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;color:rgba(255,255,255,.92);font:500 15px/1 var(--f-text);text-decoration:none;white-space:nowrap;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);transition:color .2s ease,background-color .25s ease,box-shadow .25s ease}
 .nav-login svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
 .nav-login:hover{color:#fff;background:rgba(212,170,81,.1);box-shadow:inset 0 0 0 1px rgba(212,170,81,.7)}
+/* Language link (French site, 2026-12-29): a plain link to the same page in the
+   other language. It sits in the bar; only the narrowest phones, where the bar
+   is full, move it into the menu. */
+.lang-link{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-right:-12px;border-radius:999px;color:rgba(255,255,255,.92);font:600 15px/1 var(--f-text);letter-spacing:.04em;text-decoration:none;transition:color .2s ease,background-color .25s ease}
+.lang-link:hover{color:var(--gold);background:rgba(212,170,81,.1)}
+.links a.lang-menu{display:none}
 .nav-cta{margin-left:-12px}
 .menu{display:none;width:46px;height:46px;border:0;border-radius:12px;background:rgba(255,255,255,.08);cursor:pointer;place-items:center}
 .menu-lines{display:grid;gap:6px;width:20px}
@@ -153,6 +159,9 @@ p{text-wrap:pretty}
   .nav-login svg{width:20px;height:20px}
 }
 @media (max-width:490px){.brand-txt{display:none}}
+@media (max-width:1023px){.lang-link{margin-right:0}}
+@media (max-width:430px){.nav-in{gap:6px}.brand img{width:40px}.nav-in .lang-link{min-width:36px}.nav-cta{padding:0 12px}}
+@media (max-width:345px){.nav-in .lang-link{display:none}.links a.lang-menu{display:block}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#06142a;color:#fff;padding:120px 0 110px}
@@ -317,6 +326,7 @@ p{text-wrap:pretty}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:step}
 .steps li{position:relative;display:grid;align-content:start;gap:8px;padding:26px 24px 30px;border-radius:20px;background:var(--ivory);border:1px solid rgba(7,28,54,.06);counter-increment:step}
 .steps li::before{content:"Step " counter(step);position:absolute;top:18px;right:20px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-deep)}
+:lang(fr) .steps li::before{content:"Étape " counter(step)}
 .stage{width:100%;max-width:200px;height:auto;margin:0 auto 6px}
 .steps h3{font:700 24px/1.2 var(--f-display)}
 .steps p{font-size:15.5px;color:var(--ink-soft)}

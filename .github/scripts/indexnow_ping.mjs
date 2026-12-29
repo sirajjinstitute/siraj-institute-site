@@ -45,6 +45,12 @@ export function parseSitemap(xml) {
 export function urlForFile(path) {
   if (path === 'index.html') return `${SITE}/`;
   if (path === 'llms.txt') return `${SITE}/llms.txt`;
+  // French pages are built from a catalog, one per page (docs/FRENCH_SITE.md).
+  const fr = path.match(/^i18n\/fr\/([a-z0-9-]+)\.json$/);
+  if (fr) {
+    if (['common', 'same', 'app-js'].includes(fr[1])) return null;
+    return fr[1] === 'home' ? `${SITE}/fr` : `${SITE}/fr/${fr[1]}`;
+  }
   const m = path.match(/^([a-z0-9-]+)\.html$/);
   if (!m || m[1] === '404') return null;
   return `${SITE}/${m[1]}`;

@@ -1,0 +1,174 @@
+[
+[
+"\"Assalamu alaikum, I'm interested in booking a free trial lesson with Suqya Institute.\"",
+"\"Assalamou alaykoum, je souhaite réserver un cours d’essai gratuit avec Suqya Institute.\""
+],
+[
+"link.getAttribute('href') === '/apply'",
+"link.getAttribute('href') === '/apply?lang=fr'"
+],
+[
+"'.hero-actions a[href=\"/apply\"]'",
+"'.hero-actions a[href=\"/apply?lang=fr\"]'"
+],
+[
+"trialFloat.href = '/apply'",
+"trialFloat.href = '/apply?lang=fr'"
+],
+[
+"trialFloat.textContent = 'Book a free trial'",
+"trialFloat.textContent = 'Réserver un essai gratuit'"
+],
+[
+"const fmt = n => Math.min(to, Math.max(0, n)).toLocaleString('en-US');",
+"const fmt = n => Math.min(to, Math.max(0, n)).toLocaleString('fr-FR');"
+],
+[
+"label: 'Monthly',     adverb: 'monthly',",
+"label: 'mensuel',     adverb: 'mensuel',"
+],
+[
+"label: 'Quarterly',   adverb: 'quarterly',",
+"label: 'trimestriel', adverb: 'trimestriel',"
+],
+[
+"label: 'Semi-annual', adverb: 'semi-annually',",
+"label: 'semestriel',  adverb: 'semestriel',"
+],
+[
+"label: 'Annual',      adverb: 'annually',",
+"label: 'annuel',      adverb: 'annuel',"
+],
+[
+"`$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`",
+"`${amount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\\u00a0$`"
+],
+[
+"currentStudents > 1 ? '/month per learner' : '/month'",
+"currentStudents > 1 ? '/mois par élève' : '/mois'"
+],
+[
+"(${pctLabel}% off ${money(HOURLY_RATE)})",
+"(${pctLabel}\\u00a0% de réduction sur ${money(HOURLY_RATE)})"
+],
+[
+"'Billed monthly'",
+"'Payé chaque mois'"
+],
+[
+"`${money(q.total)} every ${q.months} months, ${q.hours} hours`",
+"`${money(q.total)} tous les ${q.months} mois, ${q.hours} heures`"
+],
+[
+"currentStudents === 1 ? 'learner' : 'learners'",
+"currentStudents === 1 ? 'élève' : 'élèves'"
+],
+[
+"` Family discount applied: ${Math.round(summary.pct * 100)}% off.`",
+"` Réduction famille appliquée\\u00a0: ${Math.round(summary.pct * 100)}\\u00a0%.`"
+],
+[
+"` ${durations[currentDuration].label} discount applied: ${Math.round(summary.pct * 100)}% off.`",
+"` Réduction pour paiement ${durations[currentDuration].label} appliquée\\u00a0: ${Math.round(summary.pct * 100)}\\u00a0%.`"
+],
+[
+"`Prices for ${learners}, billed ${billed}.${reason}`",
+"`Tarifs pour ${learners}, paiement ${billed}.${reason}`"
+],
+[
+"Intl.DateTimeFormat('en-GB', opts)",
+"Intl.DateTimeFormat('fr-FR', opts)"
+],
+[
+"`Week of ${fmt(",
+"`Semaine du ${fmt("
+],
+[
+"el.textContent = 'Today'",
+"el.textContent = 'Aujourd’hui'"
+],
+[
+"'Awaiting review'",
+"'En attente de correction'"
+],
+[
+"'Saved. Your teacher will listen and review it.'",
+"'Envoyé. Ton enseignant va l’écouter et le corriger.'"
+],
+[
+"hwStatus.textContent = 'Reviewed'",
+"hwStatus.textContent = 'Corrigé'"
+],
+[
+"'Try it again'",
+"'Recommencer'"
+],
+[
+"Share this achievement</p>",
+"Partager cette réussite</p>"
+],
+[
+"A card drawn on your device. No public page or link is created.",
+"Une carte créée sur votre appareil. Aucune page ni aucun lien public n’est créé."
+],
+[
+"<use href=\"#i-share\"/></svg>Share</button>",
+"<use href=\"#i-share\"/></svg>Partager</button>"
+],
+[
+"'In the portal, this opens your teacher’s Zoom room and notes the time you joined.'",
+"'Dans le portail, ce bouton ouvre la salle Zoom de l’enseignant et note l’heure de connexion.'"
+],
+[
+"'Excuse sent'",
+"'Absence signalée'"
+],
+[
+"'Excuse sent more than 24 hours ahead, so the lesson’s time stays in the balance.'",
+"'Absence signalée plus de 24 heures à l’avance : le temps du cours reste dans le solde.'"
+],
+[
+"'Your freeze request has been sent to admin for approval.'",
+"'Votre demande de suspension a été envoyée à l’administration pour accord.'"
+],
+[
+"'In the portal, this opens WhatsApp with a ready message to the institute.'",
+"'Dans le portail, ce bouton ouvre WhatsApp avec un message prêt pour l’institut.'"
+],
+[
+"Monthly learning report</p>",
+"Bilan mensuel</p>"
+],
+[
+"Lessons attended</dt><dd>12 of 12",
+"Cours suivis</dt><dd>12 sur 12"
+],
+[
+"Homework handed in</dt><dd>11 of 12",
+"Devoirs rendus</dt><dd>11 sur 12"
+],
+[
+"New ayahs memorized</dt>",
+"Nouveaux versets mémorisés</dt>"
+],
+[
+"Surahs completed</dt>",
+"Sourates terminées</dt>"
+],
+[
+"Stories of the month</p>",
+"Les récits du mois</p>"
+],
+[
+"Yusuf finished Surah Al-‘Alaq this week and recited it twice without a mistake.",
+"Yusuf a terminé la sourate Al-‘Alaq cette semaine et l’a récitée deux fois sans erreur."
+],
+[
+"He corrected his own madd in At-Tin before I could, a lovely sign of listening.",
+"Il a corrigé lui-même son madd dans At-Tin avant que je puisse le faire : un beau signe d’écoute."
+],
+[
+"'On a phone, this opens your share sheet with the card.'",
+"'Sur un téléphone, ce bouton ouvre le menu de partage avec la carte.'"
+]
+]

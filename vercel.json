@@ -144,6 +144,74 @@
           "value": "same-origin"
         }
       ]
+    },
+    {
+      "source": "/fr",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/fr",
+      "headers": [
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), midi=(), serial=(), bluetooth=(), browsing-topics=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; script-src 'self' https://*.googletagmanager.com https://app.suqyainstitute.com https://connect.facebook.net https://analytics.tiktok.com https://sc-static.net; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://analytics.tiktok.com https://tr.snapchat.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.suqyainstitute.com https://www.facebook.com https://analytics.tiktok.com https://tr.snapchat.com; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/fr/:page((?!privacy$|terms$|refund-policy$)[a-z0-9-]+)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), midi=(), serial=(), bluetooth=(), browsing-topics=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; script-src 'self' https://*.googletagmanager.com https://app.suqyainstitute.com https://connect.facebook.net https://analytics.tiktok.com https://sc-static.net; style-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://analytics.tiktok.com https://tr.snapchat.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.suqyainstitute.com https://www.facebook.com https://analytics.tiktok.com https://tr.snapchat.com; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/fr/:page(privacy|terms|refund-policy)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), midi=(), serial=(), bluetooth=(), browsing-topics=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; form-action 'none'; script-src https://*.googletagmanager.com https://app.suqyainstitute.com https://connect.facebook.net https://analytics.tiktok.com https://sc-static.net; style-src 'self'; font-src 'self'; img-src 'self' https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com https://analytics.tiktok.com https://tr.snapchat.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://app.suqyainstitute.com https://www.facebook.com https://analytics.tiktok.com https://tr.snapchat.com; frame-src 'none'; worker-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
     }
   ],
   "redirects": [
@@ -421,6 +489,21 @@
       ],
       "destination": "https://suqyainstitute.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/fr/index.html",
+      "destination": "/fr",
+      "statusCode": 308
+    },
+    {
+      "source": "/fr/:page([a-z0-9-]+).html",
+      "destination": "/fr/:page",
+      "statusCode": 308
+    },
+    {
+      "source": "/fr/apply",
+      "destination": "/apply?lang=fr",
+      "statusCode": 307
     }
   ],
   "rewrites": [
@@ -603,6 +686,14 @@
     {
       "source": "/noorani-qaida",
       "destination": "/noorani-qaida.html"
+    },
+    {
+      "source": "/fr",
+      "destination": "/fr/index.html"
+    },
+    {
+      "source": "/fr/:page([a-z0-9-]+)",
+      "destination": "/fr/:page.html"
     }
   ]
 }

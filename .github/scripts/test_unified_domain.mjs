@@ -23,9 +23,11 @@ test('public intake stays on the visible host and account paths move to the app 
     assert.equal(bare?.statusCode, 308);
     assert.equal(config.redirects.find(r => r.source === `/${prefix}/:path*`)?.destination, `${appOrigin}/${prefix}/:path*`);
   }
+  const french = { '/fr/index.html': '/fr', '/fr/:page([a-z0-9-]+).html': '/fr/:page', '/fr/apply': '/apply?lang=fr' };
   for (const r of config.redirects) {
     if (r.destination.startsWith(appOrigin)) continue;
     if (/^\/[a-z0-9-]*\.html$/.test(r.source)) continue; // .html duplicates, tested below
+    if (french[r.source] === r.destination) continue; // French pages, local paths only
     assert.ok(r.has?.some(h => h.type === 'host'), `${r.source} must be host-conditioned`);
     assert.ok(r.destination.startsWith('https://suqyainstitute.com/'));
   }
@@ -41,8 +43,8 @@ test('framework assets, lesson figures and API calls have their own upstream rou
   }
   // No catch-all that would accidentally take over the marketing document/assets.
   assert.ok(config.rewrites.every(r => !['/', '/:path*', '/assets/:path*'].includes(r.source)));
-  // The only local rewrites are the static legal pages, the parent guides and the blog.
-  const local = { '/privacy': '/privacy.html', '/terms': '/terms.html', '/refund-policy': '/refund-policy.html' };
+  // The only local rewrites are the static legal pages, the parent guides, the blog and the French pages.
+  const local = { '/fr': '/fr/index.html', '/fr/:page([a-z0-9-]+)': '/fr/:page.html', '/privacy': '/privacy.html', '/terms': '/terms.html', '/refund-policy': '/refund-policy.html' };
   for (const slug of ['online-quran-classes-for-kids-uk', 'online-quran-classes-for-kids-usa', 'quran-for-non-arabic-speakers',
     'free-quran-trial-class', 'tajweed-for-kids', 'noorani-qaida-online', 'islamic-studies-for-kids', 'teachers',
     'tajweed-rules', 'noorani-qaida', 'learn-to-read-quran', 'makharij-al-huruf',
@@ -55,7 +57,7 @@ test('framework assets, lesson figures and API calls have their own upstream rou
 test('marketing microphone/camera restrictions and report-only CSP do not blanket the LMS', () => {
   for (const entry of config.headers) {
     if (entry.headers.some(h => ['Permissions-Policy', 'Content-Security-Policy-Report-Only'].includes(h.key))) {
-      assert.ok(['/', '/index.html', '/:page(privacy|terms|refund-policy)'].includes(entry.source) || entry.source.startsWith('/:page(online-quran-classes'));
+      assert.ok(['/', '/index.html', '/:page(privacy|terms|refund-policy)'].includes(entry.source) || entry.source.startsWith('/:page(online-quran-classes') || /^\/fr(\/:page\(|$)/.test(entry.source));
     }
   }
   const common = config.headers.find(h => h.source === '/(.*)').headers;
