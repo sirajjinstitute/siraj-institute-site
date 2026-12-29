@@ -162,6 +162,10 @@ p{text-wrap:pretty}
 @media (max-width:1023px){.lang-link{margin-right:0}}
 @media (max-width:430px){.nav-in{gap:6px}.brand img{width:40px}.nav-in .lang-link{min-width:36px}.nav-cta{padding:0 12px}}
 @media (max-width:345px){.nav-in .lang-link{display:none}.links a.lang-menu{display:block}}
+/* The language link takes room on small laptops: tighten the bar there. */
+@media (min-width:1024px){.links{gap:clamp(12px,1.75vw,32px)}.links>a,.nav-cta{white-space:nowrap}.nav-cta{flex:none}}
+@media (min-width:1024px) and (max-width:1219px){.nav-in{gap:14px}.links>a{font-size:14.5px}.brand-txt{display:none}}
+@media (min-width:1220px) and (max-width:1439px){.brand-txt span{display:none}}
 /* French labels are longer: keep the bar on one line. */
 @media (min-width:1024px){:lang(fr) .links{gap:clamp(12px,1.6vw,28px)}:lang(fr) .links>a,:lang(fr) .nav-cta{white-space:nowrap}}
 @media (min-width:1024px) and (max-width:1479px){:lang(fr) .brand-txt{display:none}}
