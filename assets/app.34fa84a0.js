@@ -153,13 +153,26 @@ if (heroTrial && typeof IntersectionObserver === 'function') {
    the hero text (the LCP element). The static HTML is already complete:
    pricing shows its default figures and the demo its first screens. */
 function initPage() {
+  /* Measure first, change after. The layout is still the one just painted, so
+     these reads are free; reading after the changes below would make the
+     browser lay the whole page out twice in one long task. */
+  const viewWidth = window.innerWidth;
+  const viewHeight = window.innerHeight;
+  const onScreen = el => {
+    const r = el.getBoundingClientRect();
+    return r.top < viewHeight && r.bottom > 0;
+  };
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  const drawings = Array.from(document.querySelectorAll('.anim'));
+  const seen = new Set(reveals.concat(drawings).filter(onScreen));
+
   document.documentElement.classList.add('js');
 
   /* Gold motes rising through the hero, like light on water. Decorative,
      so none under reduced motion. */
   const motes = document.getElementById('motes');
   if (motes && !reduceMotion) {
-    const count = window.innerWidth < 700 ? 12 : 22;
+    const count = viewWidth < 700 ? 12 : 22;
     for (let i = 0; i < count; i++) {
       const m = document.createElement('span');
       const size = 3 + Math.random() * 7;
@@ -186,7 +199,6 @@ function initPage() {
     io.observe(el);
   };
 
-  const reveals = Array.from(document.querySelectorAll('.reveal'));
   const groups = new Map();
   reveals.forEach(el => {
     const group = el.closest('section') || document.body;
@@ -196,8 +208,7 @@ function initPage() {
     list.push(el);
   });
   reveals.forEach(el => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('is-in');
+    if (seen.has(el)) el.classList.add('is-in');
     else onEnter(el, target => target.classList.add('is-in'));
   });
 
@@ -256,9 +267,8 @@ function initPage() {
   /* Water and growth: animations run only while their drawing is on screen,
      so nothing loops out of sight. The first check runs now, so a drawing
      already in view keeps playing without a pause. */
-  document.querySelectorAll('.anim').forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in-view');
+  drawings.forEach(el => {
+    if (seen.has(el)) el.classList.add('in-view');
     if (typeof IntersectionObserver !== 'function') { el.classList.add('in-view'); return; }
     new IntersectionObserver(entries => entries.forEach(entry => {
       entry.target.classList.toggle('in-view', entry.isIntersecting);
