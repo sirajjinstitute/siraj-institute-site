@@ -31,3 +31,22 @@ test('synthetic events and failed recording cannot break WhatsApp contact', asyn
   assert.doesNotThrow(() => fixture(() => Promise.reject(Error('offline')))(true));
   await new Promise(resolve => setImmediate(resolve));
 });
+test('WhatsApp click sends the Google Ads follow-up conversion with no number, text or delay', () => {
+  let click;
+  const calls = [];
+  const document = { querySelectorAll: () => [], addEventListener: (event, handler) => { if (event === 'click') click = handler; } };
+  const window = { gtag: (...args) => calls.push(args) };
+  vm.runInNewContext(clickSource, { document, window, fetch: () => Promise.resolve() });
+  const link = { id: '', textContent: 'WhatsApp', getAttribute: () => '', closest: () => null, matches: () => false, classList: { contains: value => value === 'wa-link' } };
+  let prevented = false;
+  click({ isTrusted: true, preventDefault: () => { prevented = true; }, target: { closest: () => link } });
+  const conversions = calls.filter(args => args[0] === 'event' && args[1] === 'conversion');
+  assert.equal(conversions.length, 1);
+  assert.deepEqual(Object.keys(conversions[0][2]), ['send_to']);
+  assert.match(conversions[0][2].send_to, /^AW-[0-9]+\/[A-Za-z0-9_-]+$/);
+  assert.equal(prevented, false);
+  assert.doesNotMatch(JSON.stringify(conversions), /wa\.me|20103|interested/);
+});
+test('without the Google tag the WhatsApp click still works', () => {
+  assert.doesNotThrow(() => fixture(() => Promise.resolve())(true));
+});
