@@ -41,6 +41,15 @@ Other headers on the home page: `Cross-Origin-Opener-Policy: same-origin`,
 `Permissions-Policy` (no camera, microphone, location, payment …),
 `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and HSTS from Vercel.
 
+## Cookieless visit counter
+
+`assets/visits.<hash>.js` runs Vercel Web Analytics for every visitor, whatever
+the cookie bar says. It stores nothing in the browser and is same-origin
+(`/_vercel/insights/*`), so the policy above is unchanged. It sends the page
+path only: query strings (ad click ids) are dropped before anything leaves. An
+arrival from a Google ad is counted as `/google-ad/<path>`; no such page exists.
+The legal pages and the proxied LMS paths (`/apply` …) are not counted.
+
 ## Checks
 
 `node --test .github/scripts/test_site_security.mjs` covers:
