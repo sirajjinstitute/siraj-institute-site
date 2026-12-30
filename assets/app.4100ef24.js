@@ -72,6 +72,10 @@ document.addEventListener('click', event => {
     const parameters = { cta_location: ctaLocation, link_text: linkText.slice(0, 100) };
     trackEvent('book_trial_click', parameters);
     trackEvent('whatsapp_click', parameters);
+    // Google Ads "WhatsApp click (follow-up only)" (owner 2026-12-30): a secondary conversion,
+    // a follow-up figure only and never counted as an application. It goes through the page's
+    // Google tag, so the visitor's cookie choice applies; no number or message text is sent.
+    trackEvent('conversion', { send_to: 'AW-18645340891/EbEACKWvktgdENul5bpF' });
     // Anonymous operational signal. Contact opens even if recording fails.
     if (event.isTrusted) {
       try {
