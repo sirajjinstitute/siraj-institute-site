@@ -20,6 +20,7 @@ import sys
 PUBLIC = [
     "index.html",
     "404.html",
+    "frames.html",
     "privacy.html",
     "terms.html",
     "refund-policy.html",
