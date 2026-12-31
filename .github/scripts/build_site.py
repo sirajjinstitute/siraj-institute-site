@@ -23,6 +23,7 @@ PUBLIC = [
     "frames.html",
     "frames2.html",
     "frames3.html",
+    "frames4.html",
     "privacy.html",
     "terms.html",
     "refund-policy.html",
