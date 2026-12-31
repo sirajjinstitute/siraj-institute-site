@@ -37,9 +37,12 @@ test('every female teacher on the home page is shown here, and no male teacher',
   assert.doesNotMatch(page, /<span class="t-hon">Shaykh<\/span>/);
 });
 
-test('it says how to ask for a female teacher, and is honest about who joins the free lesson', () => {
-  assert.match(copy, /write “female teacher” in the note|write &ldquo;female teacher&rdquo; in the note/);
-  assert.match(copy, /someone from our team also joins/);
+test('a woman gets a female teacher without asking, and the page is honest about who may join', () => {
+  assert.match(copy, /Women and girls learn with a female teacher here, so you don(’|&rsquo;)t need to ask for one/);
+  assert.doesNotMatch(copy, /in the note at the end|if you ask for one|(write|add) (“|&ldquo;)female teacher/i);
+  assert.match(copy, /From time to time, a supervising female teacher may join/);
+  assert.match(copy, /someone from our team can join to answer your questions, but only if you would like that/);
+  assert.doesNotMatch(copy, /quick hello from our team|team also joins/);
 });
 
 test('every trial link is the plain /apply address the click tracking listens for', () => {
