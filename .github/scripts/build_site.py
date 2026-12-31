@@ -21,6 +21,8 @@ PUBLIC = [
     "index.html",
     "404.html",
     "frames.html",
+    "frames2.html",
+    "frames3.html",
     "privacy.html",
     "terms.html",
     "refund-policy.html",
