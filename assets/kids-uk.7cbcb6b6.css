@@ -1,0 +1,81 @@
+/* Quran classes for kids in the UK: the page the Google ad can open.
+   Buttons, colours, type and shared sections come from the main stylesheet;
+   the hero and the video are the home page's own components. */
+
+/* hero: the search phrase sits inside the h1, above the promise */
+.ku-kicker{display:block;margin-bottom:14px;font:600 13px/1.4 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light)}
+.ku-hero h1{margin-top:0;max-width:14ch}
+.ku-under{margin-top:16px;font-size:15px;line-height:1.5;color:#dbe3ec}
+.ku-hero .hero-trust{margin-top:26px}
+
+/* the facts a parent scans for */
+.ku-facts{background:#06142a;color:#fff;padding:0 0 clamp(8px,2vw,24px)}
+.ku-facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line-gold)}
+.ku-facts dl>div{padding:22px 20px}
+.ku-facts dl>div+div{border-left:1px solid rgba(255,255,255,.1)}
+.ku-facts dt{font-size:14.5px;color:var(--on-navy-soft)}
+.ku-facts dd{margin-top:4px;font-weight:600;font-size:17px;line-height:1.35}
+.ku-facts a{color:var(--gold-light);text-underline-offset:.25em}
+
+/* one repeated action between sections */
+.ku-act{margin-top:clamp(36px,4vw,52px);text-align:center}
+.ku-act p{margin-top:14px;font-size:15px;color:var(--ink-soft)}
+
+/* where the child starts: a path, not a menu */
+.ku-path{position:relative;display:grid;gap:18px;max-width:820px;margin:0 auto}
+.ku-path::before{content:"";position:absolute;left:27px;top:28px;bottom:60px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(212,170,81,.25))}
+.ku-path li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;align-items:start}
+.ku-dot{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold);box-shadow:0 0 0 6px var(--ivory)}
+.ku-dot svg{width:25px;height:25px}
+.ku-dot .ar{font-size:30px;line-height:1;margin-top:-10px}
+.ku-path li>div{padding:6px 0 18px}
+.ku-path h3{font:600 20px/1.35 var(--f-text);color:var(--navy)}
+.ku-path p{margin-top:6px;color:var(--ink-soft);font-size:16.5px}
+.ku-path b{color:var(--navy);font-weight:600}
+.ku-note{max-width:820px;margin:8px auto 0;padding-left:78px;color:var(--ink-soft);font-size:16px}
+
+/* what the parent sees */
+.ku-portal{padding:var(--section) 0;overflow:hidden}
+.ku-portal .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(36px,6vw,88px);align-items:center;max-width:1080px}
+.ku-portal h2{font-size:clamp(34px,4.2vw,52px);margin-top:14px}
+.ku-portal .lead{margin-top:18px;font-size:clamp(17px,1.4vw,19px);color:var(--on-navy-soft)}
+.ku-portal ul{display:grid;gap:14px;margin-top:26px;color:#e8edf3}
+.ku-portal li{display:flex;gap:12px;align-items:flex-start}
+.ku-portal li svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--gold)}
+.ku-card{border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-gold),0 26px 60px rgba(0,0,0,.42);overflow:hidden}
+.ku-card-top{display:flex;align-items:center;gap:14px;padding:20px 22px;background:var(--navy-2);color:#fff}
+.ku-card-top>span{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--gold);font-weight:600;font-size:19px}
+.ku-card-top strong{display:block;font-size:18px}
+.ku-card-top small{display:block;font-size:14.5px;color:var(--on-navy-soft)}
+.ku-card-in{padding:22px}
+.ku-card h3{font:600 15px/1.3 var(--f-text);color:var(--gold-deep)}
+.ku-card blockquote{margin-top:8px;padding-left:14px;border-left:2px solid var(--gold);font-size:16px;line-height:1.55}
+.ku-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.ku-nums>div{padding:14px 12px;border-radius:14px;background:var(--ivory)}
+.ku-nums dt{font-size:13.5px;line-height:1.35;color:var(--ink-soft)}
+.ku-nums dd{margin-top:6px;font-weight:700;font-size:21px;line-height:1.1;color:var(--navy)}
+.ku-sample{margin-top:14px;font-size:14px;color:var(--on-navy-soft);text-align:center}
+
+@media (min-width:701px){.ku-kicker{white-space:nowrap}}
+@media (max-width:900px){
+  .ku-portal .wrap{grid-template-columns:minmax(0,1fr);max-width:640px}
+}
+@media (max-width:700px){
+  .ku-hero{--photo:clamp(180px,34svh,380px)}
+  .ku-hero h1{max-width:none}
+  .ku-kicker{margin-bottom:10px;font-size:12.5px;letter-spacing:.06em}
+  .ku-under{margin-top:14px;text-align:center}
+  .ku-facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ku-facts dl>div{padding:16px 14px}
+  .ku-facts dl>div:nth-child(odd){padding-left:0}
+  .ku-facts dl>div:nth-child(3){border-left:0}
+  .ku-facts dl>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+  .ku-facts dd{font-size:16px}
+  .ku-path li{gap:16px}
+  .ku-note{padding-left:0}
+  .ku-act .btn{width:100%}
+  .ku-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding:22px 20px}
+  .ku-steps li::before{grid-row:1/3}
+  .ku-steps h3{margin:0 0 4px;align-self:center}
+  .ku-steps p{grid-column:2}
+}
