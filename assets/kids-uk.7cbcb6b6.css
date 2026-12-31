@@ -27,6 +27,7 @@
 .ku-path li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;align-items:start}
 .ku-dot{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--navy);color:var(--gold);box-shadow:0 0 0 6px var(--ivory)}
 .ku-dot svg{width:25px;height:25px}
+.ku-dot .ar{font-size:30px;line-height:1;margin-top:-10px}
 .ku-path li>div{padding:6px 0 18px}
 .ku-path h3{font:600 20px/1.35 var(--f-text);color:var(--navy)}
 .ku-path p{margin-top:6px;color:var(--ink-soft);font-size:16.5px}
@@ -73,4 +74,8 @@
   .ku-path li{gap:16px}
   .ku-note{padding-left:0}
   .ku-act .btn{width:100%}
+  .ku-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;padding:22px 20px}
+  .ku-steps li::before{grid-row:1/3}
+  .ku-steps h3{margin:0 0 4px;align-self:center}
+  .ku-steps p{grid-column:2}
 }
