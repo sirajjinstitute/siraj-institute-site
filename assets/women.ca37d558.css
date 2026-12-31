@@ -1,5 +1,10 @@
-/* Female teachers page: the family account example. Everything else on the
-   page comes from the main stylesheet and the landing page one. */
+/* Female teachers page. Everything else on the page comes from the main
+   stylesheet and the landing page one. */
+
+/* keep the hero text clear of the teacher on the laptop */
+@media (min-width:1025px){.wm-hero .hero-lead{max-width:41ch}}
+
+/* the family account example */
 .wm-rows{list-style:none;padding:0;margin:0;color:var(--ink)}
 .wm-rows>li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 14px;align-items:start;padding:22px}
 .wm-rows>li+li{border-top:1px solid rgba(7,28,54,.09)}

@@ -11,7 +11,7 @@ const copy = page.slice(page.indexOf('<main'), page.indexOf('</main>'))
   .replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&rsquo;/g, '’').replace(/\s+/g, ' ');
 
 test('the first screen says what it is, who it is for, that it is free, and how to book', () => {
-  const hero = grab(page, /<section class="hero ku-hero"[\s\S]*?<\/section>/);
+  const hero = grab(page, /<section class="hero ku-hero wm-hero"[\s\S]*?<\/section>/);
   assert.match(grab(hero, /<h1[\s\S]*?<\/h1>/), /Online female Quran teacher/);
   assert.match(hero, /women, mothers and girls/);
   assert.match(hero, /first lesson is free/i);
