@@ -4,7 +4,7 @@
 
 /* hero: the search phrase sits inside the h1, above the promise */
 .ku-kicker{display:block;margin-bottom:14px;font:600 13px/1.4 var(--f-text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light)}
-.ku-hero h1{margin-top:0;max-width:12ch}
+.ku-hero h1{margin-top:0;max-width:14ch}
 .ku-under{margin-top:16px;font-size:15px;line-height:1.5;color:#dbe3ec}
 .ku-hero .hero-trust{margin-top:26px}
 
@@ -55,6 +55,7 @@
 .ku-nums dd{margin-top:6px;font-weight:700;font-size:21px;line-height:1.1;color:var(--navy)}
 .ku-sample{margin-top:14px;font-size:14px;color:var(--on-navy-soft);text-align:center}
 
+@media (min-width:701px){.ku-kicker{white-space:nowrap}}
 @media (max-width:900px){
   .ku-portal .wrap{grid-template-columns:minmax(0,1fr);max-width:640px}
 }

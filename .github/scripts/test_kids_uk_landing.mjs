@@ -20,7 +20,7 @@ test('the photograph, its preloads and the video are exactly the home page ones'
 test('the first screen says what it is, the result, that it is free, and how to book', () => {
   const hero = grab(page, /<section class="hero ku-hero"[\s\S]*?<\/section>/);
   assert.match(grab(hero, /<h1[\s\S]*?<\/h1>/), /Online Quran classes for kids in the UK/);
-  assert.match(hero, /first lesson free/i);
+  assert.match(hero, /first lesson is free/i);
   const book = hero.indexOf('href="/apply"');
   assert.ok(book > 0 && book < hero.indexOf('wa.me/'), 'booking comes before WhatsApp');
 });
