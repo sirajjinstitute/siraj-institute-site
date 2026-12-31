@@ -41,7 +41,8 @@ test('the guides keep the home page CSP and need no inline script or style', () 
     }
     for (const m of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) assert.match(m[0], /rel="[^"]*noopener/, slug);
     assert.doesNotMatch(html, /1004751455|100[ -]475[ -]1455/);
-    assert.equal((html.match(/wa\.me\/201032032598\?/g) ?? []).length, 3, slug);
+    // The UK kids page, which ads can open, also offers WhatsApp beside its first trial button.
+    assert.equal((html.match(/wa\.me\/201032032598\?/g) ?? []).length, slug === 'online-quran-classes-for-kids-uk' ? 4 : 3, slug);
   }
 });
 
